@@ -1,0 +1,10 @@
+Welcome to Sparking,
+a common playground to share experiences with Apache Spark.
+
+Feel free to add questions, tips, best practices, 
+howtos and whatever you discover on Apache Spark.
+
+Add any question as a new issue.
+
+Any closed "open points" will become part of this wiki.
+
