@@ -2,6 +2,7 @@
     * [Spark]()
         * [How to]()
         * [Solution for memory leaks issues]()
+            * [The persist paradox](https://github.com/ContentWise/sparking/wiki/The-.persist()-paradox)
         * [Best Practices]()
     * [Spark Streaming]()
         * [How to]()
