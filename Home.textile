@@ -8,3 +8,5 @@ Add any question as a new issue.
 
 Any closed "open points" will become part of this wiki.
 
+Add you organization/name to Contributor page if you contribute to this git.
+
