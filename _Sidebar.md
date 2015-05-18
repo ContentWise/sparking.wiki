@@ -1,6 +1,7 @@
 * [**Sparking**](https://github.com/ContentWise/sparking/wiki)
     * [Spark]()
         * [How to]()
+        * [Solution for memory leaks issues]()
         * [Best Practices]()
     * [Spark Streaming]()
         * [How to]()
