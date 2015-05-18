@@ -16,6 +16,7 @@ If you use the same name for your RDD and you use .persist() several times, you 
 ``myRDD.count()``
 
 The result of the first line of code is unpersistable!
+
 **Take care because you are leaking your own memory and the only way to clear is to reset your notebook/application!**
 
 
