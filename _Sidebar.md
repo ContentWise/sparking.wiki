@@ -1,7 +1,7 @@
 * [**Sparking**](https://github.com/ContentWise/sparking/wiki)
     * [Spark]()
         * [How to]()
-            * [How to split your dataset in different files and save each event sorted by a key](https://github.com/ContentWise/sparking/wiki/Save-sorted-file)
+            * [How to split your sorted dataset in different files](https://github.com/ContentWise/sparking/wiki/Save-sorted-file)
         * [Solution for memory/disk leaks issues]()
             * [The persist paradox](https://github.com/ContentWise/sparking/wiki/The-.persist()-paradox)
         * [Best Practices]()
