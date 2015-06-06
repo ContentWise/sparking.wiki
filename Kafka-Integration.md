@@ -41,4 +41,17 @@ If the data receiving becomes a bottleneck in the system, then consider parallel
 Receiving multiple data streams can therefore be achieved by creating multiple input DStreams and configuring them to receive different partitions of the data stream from the source(s). An example is Kafka input DStream receiving two topics of data, it can be split into two Kafka input streams, each receiving only one topic. This would run **two receivers on two workers**, thus allowing data to be received in parallel, and increasing overall throughput. These multiple DStream can be unioned together to create a single DStream (see Kafka multiple topic example)
 
 ### Direct approach
-`Work in progress...`
+This is a new receiver-less “direct” approach introduced in Spark 1.3, this is an experimental feature in Spark 1.3 and is only available in the Scala and Java API.
+
+This approach had been introduced to ensure stronger end-to-end guarantees, instead of using receivers to receive data, this approach periodically queries Kafka for the latest offsets in each topic+partition, and accordingly defines the offset ranges to process in each batch. 
+
+When the jobs to process the data are launched, Kafka’s simple consumer API is used to read the defined ranges of offsets from Kafka (similar to read files from a file system).
+
+This approach has the following advantages over the received-based approach:
+ * **Simplified Parallelism**: No need to create multiple input Kafka streams and union-ing them. With directStream, Spark Streaming will create as many RDD partitions as there is Kafka partitions to consume, which will all read data from Kafka in parallel.
+
+ * **Efficiency**: Achieving zero-data loss in the first approach required the data to be stored in a Write Ahead Log, this second approach eliminate the problem as there is no receiver, and hence no need for Write Ahead Logs.
+
+ * **Exactly-once semantics**: The first approach uses Kafka’s high level API to store consumed offsets in Zookeeper, while this approach (in combination with write ahead logs) can ensure zero data loss there is a small chance some records may get consumed twice under some failures. This second approach uses simple Kafka API that does not use Zookeeper and offsets tracked only by Spark Streaming within its checkpoints.
+
+One disadvantage of this approach is that it does not update offsets in Zookeeper, hence Zookeeper-based Kafka monitoring tools will not show progress. However, you can access the offsets processed by this approach in each batch and update Zookeeper yourself.
