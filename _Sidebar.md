@@ -8,7 +8,7 @@
         * [Best Practices]()
     * [Spark Streaming](https://github.com/ContentWise/sparking/wiki/Spark-Streaming)
         * [How to]()
-             * [Kafka integration]() 
+             * [Kafka integration](https://github.com/ContentWise/sparking/wiki/Kafka-Integration) 
              * [Flume integration]()
         * [Best Practices]()
 * [**Contributors**](https://github.com/ContentWise/sparking/wiki/Contributors)
