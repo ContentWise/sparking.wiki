@@ -1,6 +1,7 @@
 * [**Sparking**](https://github.com/ContentWise/sparking/wiki)
     * [Spark]()
         * [How to...]()
+            * [Use pySpark from CLI] (https://github.com/ContentWise/sparking/wiki/Use-Spark-(python)-from-CLI)
             * [Split your sorted dataset in different files](https://github.com/ContentWise/sparking/wiki/Save-sorted-file)
             * [Order couple of items] (https://github.com/ContentWise/sparking/wiki/From-score-to-rank)
         * [Solution for memory/disk leaks issues]()
